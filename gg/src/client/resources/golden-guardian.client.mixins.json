@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "com.example.guardian.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "client": ["FlightPoseMixin"],
-  "injectors": { "defaultRequire": 1 }
-}
