@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "golden-guardian",
+  "version": "${version}",
+  "name": "Golden Guardian",
+  "description": "Sun-powered superhero abilities.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.guardian.GuardianMod"
+    ],
+    "client": [
+      "com.example.guardian.GuardianClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    {
+      "config": "golden-guardian.client.mixins.json",
+      "environment": "client"
+    }
+  ]
+}
