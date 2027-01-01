@@ -155,7 +155,6 @@ public class GuardianMod implements ModInitializer {
         if (now < readyAt && readyAt - now <= COOLDOWN[power]) return;
         READY_AT.put(key, now + COOLDOWN[power]);
 
-        player.swing(InteractionHand.MAIN_HAND, true);
         switch (power) {
             case 0 -> toggle(player);
             case 1 -> beam(player);
