@@ -2,7 +2,6 @@ package com.example.guardian.mixin;
 
 import com.example.guardian.GuardianClient;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -35,8 +34,9 @@ public class FlightTiltMixin {
         double roll = Math.max(-35, Math.min(35, side * 30));
 
         stack.translate(0.0F, 0.9F, 0.0F);
-        stack.mulPose(Axis.XP.rotationDegrees((float) -tilt));
-        stack.mulPose(Axis.ZP.rotationDegrees((float) roll));
+        stack.mulPose(new org.joml.Matrix4f()
+                .rotateX((float) Math.toRadians(-tilt))
+                .rotateZ((float) Math.toRadians(roll)));
         stack.translate(0.0F, -0.9F, 0.0F);
     }
 }
